@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reproductor Infantil</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/js/index.js" defer></script>
+</head>
+<body>
+<h1>Reproductor Infantil</h1>
+
+<section class="escenario">
+
+    <!-- Columna izquierda: miniaturas de los videos 1 y 2 -->
+    <div class="lado lado-izq">
+        <button type="button" class="mini activo" onclick="irA(0)" aria-label="Video 1">
+            <img src="src/assets/imagenes/imagen1.png" alt="Video 1">
+        </button>
+        <button type="button" class="mini" onclick="irA(1)" aria-label="Video 2">
+            <img src="src/assets/imagenes/imagen2.png" alt="Video 2">
+        </button>
+    </div>
+
+    <!-- Marco del reproductor con los 4 videos -->
+    <div class="marco">
+        <div class="slider" id="slider">
+            <video class="slide" preload="metadata" playsinline
+                   poster="src/assets/imagenes/imagen1.png">
+                <source src="src/assets/videos/video1.mp4" type="video/mp4">
+            </video>
+
+            <video class="slide" preload="metadata" playsinline
+                   poster="src/assets/imagenes/imagen2.png">
+                <source src="src/assets/videos/video2.mp4" type="video/mp4">
+            </video>
+
+            <video class="slide" preload="metadata" playsinline
+                   poster="src/assets/imagenes/imagen3.png">
+                <source src="src/assets/videos/video3.mp4" type="video/mp4">
+            </video>
+
+            <video class="slide" preload="metadata" playsinline
+                   poster="src/assets/imagenes/imagen4.png">
+                <source src="src/assets/videos/video4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Columna derecha: miniaturas de los videos 3 y 4 -->
+    <div class="lado lado-der">
+        <button type="button" class="mini" onclick="irA(2)" aria-label="Video 3">
+            <img src="src/assets/imagenes/imagen3.png" alt="Video 3">
+        </button>
+        <button type="button" class="mini" onclick="irA(3)" aria-label="Video 4">
+            <img src="src/assets/imagenes/imagen4.png" alt="Video 4">
+        </button>
+    </div>
+
+</section>
+
+<!-- Botones de control: onclick llama a las funciones del script -->
+<div class="controles">
+    <button type="button" class="btn" onclick="playPause()">&#9658;</button>
+    <button type="button" class="btn" onclick="stop()">&#9632;</button>
+    <button type="button" class="btn" onclick="skip(-5)">&lt;&lt;</button>
+    <button type="button" class="btn" onclick="skip(5)">&gt;&gt;</button>
+</div>
+
+</body>
+</html>
