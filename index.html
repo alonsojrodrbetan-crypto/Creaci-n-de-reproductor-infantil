@@ -8,6 +8,24 @@
     <script src="src/js/index.js" defer></script>
 </head>
 <body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <!-- Nombre / "logo" del sitio -->
+        <span class="brand">Cine</span>
+
+        <!-- Zona de navegación. aria-label la describe para lectores de pantalla -->
+        <nav aria-label="Navegación principal">
+            <!-- Cada enlace apunta con "#id" a una sección de esta misma página (ancla interna) -->
+            <ul class="nav-list">
+                <li><a href="#perro">Pepe</a></li>
+                <li><a href="#cowboy">Woods</a></li>
+                <li><a href="#gallo">Paco</a></li>
+                <li><a href="#navidad">Navidad</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
 <h1>Reproductor Infantil</h1>
 
 <section class="escenario">
@@ -66,6 +84,45 @@
     <button type="button" class="btn" onclick="skip(-5)">&lt;&lt;</button>
     <button type="button" class="btn" onclick="skip(5)">&gt;&gt;</button>
 </div>
+
+<section id="sobre-p3r" class="info-section" aria-labelledby="titulo-sobre">
+    <h2 id="titulo-sobre" class="section-title">Sobre Persona 3 Reload</h2>
+
+    <!-- Cuadrícula de tres "tarjetas" de texto -->
+    <div class="info-grid">
+
+        <!-- Tarjeta 1 -->
+        <article id="perro" class="info-card">
+            <h3>Perro</h3>
+            <p>
+                Tenemos a nuestro querido perro, que camina de manera alegre en busca de pode encontrar a su mejor amigo
+            </p>
+        </article>
+
+
+        <article id="cowboy" class="info-card">
+            <h3>Cowboy</h3>
+            <p>
+                Se nos muestra a Woods enseñando como montar a caballo, ya que su gran tecnica es la mejor de todo el salvaje oeste
+            </p>
+        </article>
+
+        <article id="gallo" class="info-card">
+            <h3>Paco</h3>
+            <p>
+                Tenemos a Paco, el gallo que baila de tal manerá que nos enseña como baila
+            </p>
+        </article>
+
+        <article id="navidad" class="info-card">
+            <h3>Navidad</h3>
+            <p>
+                Ya debido a que se acerca la navidad quiero desearle unas buenas navidades de las cuales disfrutar en si en familia y que pasesis lo mejor
+            </p>
+        </article>
+
+    </div>
+</section>
 
 </body>
 </html>
