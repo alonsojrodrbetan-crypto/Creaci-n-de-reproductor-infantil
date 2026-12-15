@@ -30,63 +30,68 @@
 
 <section class="escenario">
 
-    <!-- Columna izquierda: miniaturas de los videos 1 y 2 -->
-    <div class="lado lado-izq">
-        <button type="button" class="mini activo" onclick="irA(0)" aria-label="Video 1">
-            <img src="src/assets/imagenes/imagen1.png" alt="Video 1">
-        </button>
-        <button type="button" class="mini" onclick="irA(1)" aria-label="Video 2">
-            <img src="src/assets/imagenes/imagen2.png" alt="Video 2">
-        </button>
-    </div>
+    <!-- Contenedor relativo: permite montar los botones sobre el borde del marco -->
+    <div class="reproductor">
 
-    <!-- Marco del reproductor con los 4 videos -->
-    <div class="marco">
-        <div class="slider" id="slider">
-            <video class="slide" preload="metadata" playsinline
-                   poster="src/assets/imagenes/imagen1.png">
-                <source src="src/assets/videos/video1.mp4" type="video/mp4">
-            </video>
+        <!-- Marco del reproductor con los 4 videos -->
+        <div class="marco">
+            <div class="slider" id="slider">
+                <video class="slide" preload="metadata" playsinline
+                       poster="src/assets/imagenes/imagen1.png">
+                    <source src="src/assets/videos/video1.mp4" type="video/mp4">
+                </video>
 
-            <video class="slide" preload="metadata" playsinline
-                   poster="src/assets/imagenes/imagen2.png">
-                <source src="src/assets/videos/video2.mp4" type="video/mp4">
-            </video>
+                <video class="slide" preload="metadata" playsinline
+                       poster="src/assets/imagenes/imagen2.png">
+                    <source src="src/assets/videos/video2.mp4" type="video/mp4">
+                </video>
 
-            <video class="slide" preload="metadata" playsinline
-                   poster="src/assets/imagenes/imagen3.png">
-                <source src="src/assets/videos/video3.mp4" type="video/mp4">
-            </video>
+                <video class="slide" preload="metadata" playsinline
+                       poster="src/assets/imagenes/imagen3.png">
+                    <source src="src/assets/videos/video3.mp4" type="video/mp4">
+                </video>
 
-            <video class="slide" preload="metadata" playsinline
-                   poster="src/assets/imagenes/imagen4.png">
-                <source src="src/assets/videos/video4.mp4" type="video/mp4">
-            </video>
+                <video class="slide" preload="metadata" playsinline
+                       poster="src/assets/imagenes/imagen4.png">
+                    <source src="src/assets/videos/video4.mp4" type="video/mp4">
+                </video>
+            </div>
         </div>
-    </div>
 
-    <!-- Columna derecha: miniaturas de los videos 3 y 4 -->
-    <div class="lado lado-der">
-        <button type="button" class="mini" onclick="irA(2)" aria-label="Video 3">
-            <img src="src/assets/imagenes/imagen3.png" alt="Video 3">
-        </button>
-        <button type="button" class="mini" onclick="irA(3)" aria-label="Video 4">
-            <img src="src/assets/imagenes/imagen4.png" alt="Video 4">
-        </button>
+        <!-- Botones integrados en el borde izquierdo -->
+        <div class="lado lado-izq">
+            <button type="button" class="mini activo" onclick="irA(0)" aria-label="Video 1">
+                <img src="src/assets/imagenes/imagen1.png" alt="Video 1">
+            </button>
+            <button type="button" class="mini" onclick="irA(1)" aria-label="Video 2">
+                <img src="src/assets/imagenes/imagen2.png" alt="Video 2">
+            </button>
+        </div>
+
+        <!-- Botones integrados en el borde derecho -->
+        <div class="lado lado-der">
+            <button type="button" class="mini" onclick="irA(2)" aria-label="Video 3">
+                <img src="src/assets/imagenes/imagen3.png" alt="Video 3">
+            </button>
+            <button type="button" class="mini" onclick="irA(3)" aria-label="Video 4">
+                <img src="src/assets/imagenes/imagen4.png" alt="Video 4">
+            </button>
+        </div>
+
     </div>
 
 </section>
 
 <!-- Botones de control: onclick llama a las funciones del script -->
-<div class="controles">
-    <button type="button" class="btn" onclick="playPause()">&#9658;</button>
-    <button type="button" class="btn" onclick="stop()">&#9632;</button>
-    <button type="button" class="btn" onclick="skip(-5)">&lt;&lt;</button>
-    <button type="button" class="btn" onclick="skip(5)">&gt;&gt;</button>
+<div class="controles" role="group" aria-label="Controles del reproductor">
+    <button type="button" class="btn" onclick="playPause()" aria-label="Reproducir o pausar">&#9658;</button>
+    <button type="button" class="btn" onclick="stop()" aria-label="Detener y volver al inicio">&#9632;</button>
+    <button type="button" class="btn" onclick="skip(-5)" aria-label="Retroceder 5 segundos">&lt;&lt;</button>
+    <button type="button" class="btn" onclick="skip(5)" aria-label="Avanzar 5 segundos">&gt;&gt;</button>
 </div>
 
 <section id="sobre-p3r" class="info-section" aria-labelledby="titulo-sobre">
-    <h2 id="titulo-sobre" class="section-title">Sobre Persona 3 Reload</h2>
+    <h2 id="titulo-sobre" class="section-title">Sobre los vídeos</h2>
 
     <!-- Cuadrícula de tres "tarjetas" de texto -->
     <div class="info-grid">
@@ -95,7 +100,7 @@
         <article id="perro" class="info-card">
             <h3>Perro</h3>
             <p>
-                Tenemos a nuestro querido perro, que camina de manera alegre en busca de pode encontrar a su mejor amigo
+                Tenemos a nuestro querido perro, que camina de manera alegre en busca de poder encontrar a su mejor amigo.
             </p>
         </article>
 
@@ -103,21 +108,21 @@
         <article id="cowboy" class="info-card">
             <h3>Cowboy</h3>
             <p>
-                Se nos muestra a Woods enseñando como montar a caballo, ya que su gran tecnica es la mejor de todo el salvaje oeste
+                Se nos muestra a Woods enseñando cómo montar a caballo, ya que su gran técnica es la mejor de todo el salvaje oeste.
             </p>
         </article>
 
         <article id="gallo" class="info-card">
             <h3>Paco</h3>
             <p>
-                Tenemos a Paco, el gallo que baila de tal manerá que nos enseña como baila
+                Tenemos a Paco, el gallo que baila de tal manera que nos enseña cómo baila.
             </p>
         </article>
 
         <article id="navidad" class="info-card">
             <h3>Navidad</h3>
             <p>
-                Ya debido a que se acerca la navidad quiero desearle unas buenas navidades de las cuales disfrutar en si en familia y que pasesis lo mejor
+                Ya que se acerca la Navidad, quiero desearos unas muy buenas fiestas para disfrutar en familia y que paséis lo mejor posible.
             </p>
         </article>
 

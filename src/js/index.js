@@ -3,7 +3,7 @@ const slides = [...slider.querySelectorAll('.slide')];
 const minis  = [...document.querySelectorAll('.mini')];
 
 /* Índice del video que se está viendo. Empieza en el primero y solo cambia
-   cuando se pulsa una miniatura (nada de cambios automáticos). */
+   cuando se pulsa una miniatura o se desliza el reproductor. */
 let indiceActual = 0;
 
 /* Devuelve el <video> que corresponde al índice actual */
@@ -16,11 +16,28 @@ function pausarOtros(video) {
     slides.forEach(v => { if (v !== video) v.pause(); });
 }
 
-/* ---- Ir a una diapositiva (solo se llama al pulsar una miniatura) ---- */
+/* ---- Ir a un video y reproducirlo automáticamente al pulsar su botón ---- */
 function irA(i) {
     if (i < 0 || i >= slides.length) return;
+
+    // Pausa el video que se estaba viendo antes de cambiar.
+    slides.forEach((v, n) => { if (n !== i) v.pause(); });
+
     indiceActual = i;
-    slider.scrollTo({ left: slider.clientWidth * i, behavior: 'smooth' });
+    const video = slides[i];
+
+    // Cada botón empieza su video desde el principio y lo reproduce solo.
+    video.currentTime = 0;
+    const intento = video.play();
+
+    // Si el navegador bloquea la reproducción, no rompemos la página.
+    if (intento && typeof intento.catch === 'function') {
+        intento.catch(error => {
+            console.warn('No se pudo iniciar la reproducción:', error);
+        });
+    }
+
+    slider.scrollTo({ left: slider.clientWidth * i, behavior: 'instant' });
     marcarActiva();
 }
 
@@ -56,14 +73,17 @@ function skip(segundos) {
 }
 
 /* Si el usuario desliza con el ratón o el dedo, se actualiza la miniatura.
-   No cambia de video ni lo reproduce: solo refleja lo que ya está en pantalla. */
+   No reproduce nada: solo refleja lo que ya está en pantalla.
+   Se pausa el resto únicamente cuando un video es el que se ve, sin parar
+   el que entra a mitad del desplazamiento. */
 const observador = new IntersectionObserver(entradas => {
     entradas.forEach(en => {
         if (en.intersectionRatio > 0.6) {
             indiceActual = slides.indexOf(en.target);
             marcarActiva();
-        } else {
-            en.target.pause();
+            slides.forEach(v => {
+                if (v !== en.target && !v.paused) v.pause();
+            });
         }
     });
 }, { root: slider, threshold: [0.6] });
